@@ -1,0 +1,412 @@
+<title>GTW Grammar Trainer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one study column. Sticky unit tabs; each unit = compact rule sheet, then drill cards with instant marking. */
+:root{
+  --bg:#F2F4F8; --surface:#FFFFFF; --ink:#141C33; --muted:#59627A; --line:#D8DDE8;
+  --accent:#2B55E0; --accent-soft:#E6ECFD; --mark:#FFE45C; --mark-ink:#141C33;
+  --good:#16804F; --good-soft:#E3F4EB; --bad:#C23628; --bad-soft:#FBE7E4;
+  --f-display:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1320; --surface:#161D2E; --ink:#E5E9F2; --muted:#9AA3B8; --line:#2A3348;
+  --accent:#86A2FF; --accent-soft:#1E2950; --mark:#4A4214; --mark-ink:#FFE98A;
+  --good:#4CC58C; --good-soft:#123326; --bad:#FF7A6B; --bad-soft:#3A1A17; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1320; --surface:#161D2E; --ink:#E5E9F2; --muted:#9AA3B8; --line:#2A3348;
+  --accent:#86A2FF; --accent-soft:#1E2950; --mark:#4A4214; --mark-ink:#FFE98A;
+  --good:#4CC58C; --good-soft:#123326; --bad:#FF7A6B; --bad-soft:#3A1A17; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:780px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+header h1{font:700 clamp(28px,6vw,40px)/1.05 var(--f-display);letter-spacing:-.02em;margin:0;text-wrap:balance}
+header h1 em{font-style:normal;background:var(--mark);color:var(--mark-ink);padding:0 .15em;border-radius:3px}
+header p{color:var(--muted);margin:8px 0 0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:6px;flex-wrap:wrap;padding-block:14px;margin-top:18px;border-bottom:1px solid var(--line)}
+nav button{font:600 14px var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 12px;border-radius:999px;cursor:pointer;display:flex;gap:8px;align-items:center}
+nav button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav .pill{font:500 12px var(--f-mono);opacity:.75;font-variant-numeric:tabular-nums}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h2{font:700 24px/1.2 var(--f-display);margin:28px 0 4px;letter-spacing:-.01em}
+h3{font:600 12px var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:26px 0 10px}
+.sub{color:var(--muted);margin:0 0 6px}
+.rules{display:grid;gap:0;border-top:1px solid var(--line)}
+.rule{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:4px 18px;padding:11px 0;border-bottom:1px solid var(--line)}
+.rule b{font-weight:600}
+.rule .f{font:500 13px var(--f-mono);color:var(--accent);display:block;margin-top:2px}
+.rule .ex{min-width:0}
+.rule .ex i{font-style:italic}
+.rule .eq{color:var(--muted);font-size:13.5px}
+mark{background:var(--mark);color:var(--mark-ink);padding:0 2px;border-radius:2px}
+.note{background:var(--accent-soft);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:14px}
+.note b{font-weight:600}
+.tbl{overflow-x:auto;margin-top:4px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:460px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font:600 12px var(--f-body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+td:nth-child(3){font-weight:500}
+.q{scroll-margin-top:110px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px}
+.q .n{font:500 12px var(--f-mono);color:var(--muted)}
+.q .task{font-size:13px;color:var(--muted);margin:2px 0 6px}
+.q .p{font-size:16px;margin:0 0 12px}
+.q .p .gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--muted)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:520px){.opts{grid-template-columns:1fr}.rule{grid-template-columns:1fr}}
+.opt{text-align:left;font:15px var(--f-body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:9px 12px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row input{flex:1 1 260px;min-width:0;font:15px var(--f-body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:9px 12px}
+.row input.right{border-color:var(--good)} .row input.wrong{border-color:var(--bad)}
+.btn{font:600 14px var(--f-body);border:0;border-radius:9px;padding:9px 16px;background:var(--accent);color:var(--surface);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.fb{margin-top:12px;border-radius:9px;padding:10px 12px;font-size:14px;display:grid;gap:6px}
+.fb.ok{background:var(--good-soft)} .fb.no{background:var(--bad-soft)}
+.fb .v{font-weight:700} .fb.ok .v{color:var(--good)} .fb.no .v{color:var(--bad)}
+.diff{font-family:var(--f-body)}
+.diff .add{color:var(--good);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.diff .del{color:var(--bad);text-decoration:line-through}
+.lbl{font:600 11px var(--f-body);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-right:6px}
+.linkbtn{background:none;border:0;padding:0;color:var(--muted);font:13px var(--f-body);text-decoration:underline;cursor:pointer;justify-self:start}
+.score{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.score strong{font:700 22px var(--f-display);font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;flex:1 1 160px}
+.bar i{display:block;height:100%;background:var(--good);width:0;transition:width .3s}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>GTW Grammar <em>Trainer</em></h1>
+    <p>Units 8, 7 and 5. Read the rule sheet, then drill. Every answer is marked instantly with the reason.</p>
+  </header>
+  <nav role="tablist" id="tabs"></nav>
+  <main id="view"></main>
+</div>
+
+<script>
+/* ---------------- RULE SHEETS ---------------- */
+const R = (label, f, ex, eq='') => `<div class="rule"><div><b>${label}</b>${f?`<span class="f">${f}</span>`:''}</div><div class="ex">${ex}${eq?`<div class="eq">${eq}</div>`:''}</div></div>`;
+
+const SHEETS = {
+u8: `<h2>Unit 8 · Participle clauses</h2>
+<p class="sub">Shorten a clause by dropping the subject (and often the conjunction) and using a participle.</p>
+<h3>Which participle?</h3>
+<div class="rules">
+${R('Same time, active','-ing','<i><mark>Walking</mark> home, I met Sam.</i>','= While I was walking home, …')}
+${R('Happened before','Having + past participle','<i><mark>Having found out</mark> what that meant, I laughed.</i>','= After I had found out what that meant, …')}
+${R('Passive meaning','past participle','<i><mark>Built</mark> in 1889, the tower is still standing.</i>','= The tower, which was built in 1889, …')}
+${R('Before + passive','Having been + past participle','<i><mark>Having been warned</mark>, we left early.</i>','= Because we had been warned, …')}
+${R('Negative','Not + participle','<i><mark>Not knowing</mark> what to do, she called me.</i>','= As she didn’t know what to do, …')}
+${R('Keep the conjunction','after / before / while / since / when + -ing','<i><mark>Before leaving</mark>, lock the door.</i> · <i><mark>After finishing</mark> school, …</i>')}
+${R('Reduced relative clause','noun + -ing / past participle','<i>The man <mark>standing</mark> there …</i> · <i>The car <mark>stolen</mark> yesterday …</i>','= who is standing … / which was stolen …')}
+</div>
+<div class="note"><b>Same-subject rule.</b> The participle refers to the subject of the main clause.<br>
+✗ <i>Walking home, it started to rain.</i> (the rain wasn’t walking)<br>✓ <i>Walking home, I got caught in the rain.</i></div>
+<div class="note"><b>Transforming back (&lt;=&gt;).</b> Add a subject + a conjunction that fits the meaning: <i>time</i> (when, while, after), <i>reason</i> (because, as), <i>condition</i> (if: <i>Used correctly, it’s safe</i> = If it is used correctly). Then choose the right tense: <i>Having + pp</i> → usually past perfect.</div>`,
+
+u7: `<h2>Unit 7 · Passives</h2>
+<p class="sub">Passive = <b>be</b> in the right tense + <b>past participle</b>. The tense lives on <i>be</i>.</p>
+<h3>All tenses and forms</h3>
+<div class="tbl"><table>
+<tr><th>Form</th><th>Active</th><th>Passive</th></tr>
+<tr><td>Present simple</td><td>They clean it</td><td>It <mark>is cleaned</mark></td></tr>
+<tr><td>Present continuous</td><td>are cleaning</td><td><mark>is being cleaned</mark></td></tr>
+<tr><td>Present perfect</td><td>have cleaned</td><td><mark>has been cleaned</mark></td></tr>
+<tr><td>Past simple</td><td>cleaned</td><td><mark>was cleaned</mark></td></tr>
+<tr><td>Past continuous</td><td>were cleaning</td><td><mark>was being cleaned</mark></td></tr>
+<tr><td>Past perfect</td><td>had cleaned</td><td><mark>had been cleaned</mark></td></tr>
+<tr><td>will / going to</td><td>will clean / are going to clean</td><td><mark>will be cleaned</mark> / <mark>is going to be cleaned</mark></td></tr>
+<tr><td>Future perfect</td><td>will have cleaned</td><td><mark>will have been cleaned</mark></td></tr>
+<tr><td>Modal / modal perfect</td><td>must clean / should have cleaned</td><td><mark>must be cleaned</mark> / <mark>should have been cleaned</mark></td></tr>
+<tr><td>Infinitive</td><td>to clean / to have cleaned</td><td><mark>to be cleaned</mark> / <mark>to have been cleaned</mark></td></tr>
+<tr><td>Gerund (-ing)</td><td>cleaning / having cleaned</td><td><mark>being cleaned</mark> / <mark>having been cleaned</mark></td></tr>
+</table></div>
+<div class="note">Gerund after verbs like <i>risk, avoid, hate, enjoy, remember</i>: <i>You risk <mark>being caught</mark>.</i> Infinitive after <i>want, expect, need, hope</i>: <i>He expects <mark>to be promoted</mark>.</i></div>
+<h3>Two objects</h3>
+<div class="rules">
+${R('Person first (most natural)','','<i>They gave me a present → <mark>I was given</mark> a present.</i>')}
+${R('Thing first (needs to/for)','','<i><mark>A present was given to me.</mark></i>','Verbs: give, offer, send, show, tell, teach, lend, promise, award')}
+</div>
+<h3>Causatives</h3>
+<div class="rules">
+${R('Service done for you','have + object + pp','<i>He <mark>has his hair cut</mark> every month.</i>')}
+${R('Same, more informal','get + object + pp','<i>I need to <mark>get my car serviced</mark>.</i>')}
+${R('Something bad happened','have + object + pp','<i>She <mark>had her bag stolen</mark>.</i>','(experience, not arranged)')}
+${R('Tell someone to do it','have + person + infinitive (no to)','<i>I’ll <mark>have my assistant call</mark> you.</i>')}
+${R('Persuade someone','get + person + to + infinitive','<i>I <mark>got my brother to help</mark> me.</i>')}
+</div>
+<div class="note">The tense goes on <b>have/get</b>: <i>I’m having my kitchen painted. · We’ve had the roof repaired. · I’ll get it fixed.</i> Word order: <b>have + object + pp</b>, never <i>have cut my hair</i>.</div>
+<h3>Reporting hearsay (impersonal passive)</h3>
+<p class="sub">Verbs: say, think, believe, report, expect, know, consider, claim. <i>People say that he is rich.</i> →</p>
+<div class="rules">
+${R('Pattern 1','It + passive + that …','<i><mark>It is said that</mark> he is rich.</i>')}
+${R('Pattern 2','Subject + passive + to-infinitive','<i>He <mark>is said to be</mark> rich.</i>')}
+</div>
+<h3>Pattern 2: pick the infinitive by time</h3>
+<div class="rules">
+${R('Same time','to + infinitive','<i>He is said <mark>to be</mark> rich.</i>')}
+${R('In progress','to be + -ing','<i>He is thought <mark>to be hiding</mark> in Spain.</i>')}
+${R('Earlier','to have + pp','<i>He is believed <mark>to have left</mark> the country.</i>')}
+${R('Earlier + passive','to have been + pp','<i>The medicine <mark>was thought to have been used</mark>.</i>')}
+</div>
+<div class="note">Keep the tense of the reporting verb: <i>People <b>thought</b> the medicine had been used</i> → <i>It <b>was</b> thought that …</i> / <i>The medicine <b>was</b> thought to have been used.</i> With <i>there</i>: <i>There is said to be a ghost in the house.</i></div>`,
+
+u5: `<h2>Unit 5 · Future tenses</h2>
+<p class="sub">Choose the form by what the speaker means: opinion, plan, arrangement, timetable, or a point in time.</p>
+<h3>Core forms and typical uses</h3>
+<div class="rules">
+${R('will','will + infinitive','Prediction (opinion), instant decision, offer, promise: <i>I think it’<mark>ll rain</mark>. · I’<mark>ll get</mark> it!</i>')}
+${R('going to','be going to + infinitive','Plan/intention; prediction from evidence: <i>Look at those clouds, it’s <mark>going to rain</mark>.</i>')}
+${R('Present continuous','be + -ing','Fixed arrangement (with people, times): <i>I’m <mark>meeting</mark> Tom at 6.</i>')}
+${R('Present simple','','Timetables: <i>The train <mark>leaves</mark> at 7.</i> And after <b>when, as soon as, until, before, after, if</b>: <i>I’ll call you when I <mark>get</mark> home.</i>')}
+${R('Future continuous','will be + -ing','In progress at a future time; polite question about plans: <i>This time tomorrow I’<mark>ll be lying</mark> on a beach. · <mark>Will</mark> you <mark>be using</mark> the car?</i>')}
+${R('Future perfect','will have + pp','Finished before a future point (by …): <i>By 2028 they <mark>will have built</mark> it.</i>')}
+${R('Future perfect continuous','will have been + -ing','Duration up to a future point: <i>By June I <mark>will have been working</mark> here for 5 years.</i>')}
+</div>
+<h3>Advanced future forms</h3>
+<div class="rules">
+${R('be about to','+ infinitive','Very soon; no time phrase: <i>The film <mark>is about to start</mark>.</i>')}
+${R('be on the point / verge of','+ -ing','Very soon: <i>She’s <mark>on the verge of quitting</mark>.</i>')}
+${R('be due to','+ infinitive','Scheduled, often with a time: <i>The plane <mark>is due to land</mark> at 14:30.</i>')}
+${R('be bound / sure / certain to','+ infinitive','Speaker is certain: <i>He’s <mark>bound to win</mark>.</i>')}
+${R('be (un)likely to','+ infinitive','Probability: <i>Prices <mark>are likely to rise</mark>.</i>')}
+${R('be set to','+ infinitive','Planned or expected (news style): <i>The firm <mark>is set to cut</mark> 200 jobs.</i>')}
+${R('be to','+ infinitive','Formal arrangement or order: <i>The President <mark>is to visit</mark> Berlin. · You <mark>are to stay</mark> here.</i>')}
+${R('Future in the past','was going to / was about to / would','Planned but didn’t happen, or future seen from the past: <i>I <mark>was going to call</mark> you, but I forgot.</i>')}
+</div>`
+};
+
+/* ---------------- EXERCISES ----------------
+ mc: o = options, a = index, w = why each option is wrong (by index)
+ type: ans = accepted answers (first = model), trap = [[regex, message]]
+*/
+const EX = {
+u8:[
+{t:'type',task:'Rewrite with a perfect participle (start with "Having").',p:'After I had found out what that meant, I laughed.',ans:['Having found out what that meant, I laughed.'],
+ trap:[[/^having find/,'After <b>having</b> you need the past participle: <b>found</b>.'],[/^found out/,'Without <b>having</b> it sounds passive. Use <b>Having + past participle</b> for the earlier action.'],[/^finding out/,'<b>Finding out</b> means "at the same time". The finding out happened first, so use <b>Having found out</b>.']],
+ ex:'The finding out happened <b>before</b> the laughing → <b>Having + past participle</b>. Same subject (I) in both parts, so it works.'},
+{t:'mc',p:'<span class="gap"></span> all her money, she had to walk home.',o:['Having spent','Spending','Spent','Being spent'],a:0,
+ w:{1:'<b>Spending</b> suggests both actions at the same time. She spent the money first.',2:'<b>Spent</b> alone has a passive meaning (the money was spent). The subject "she" did the spending.',3:'<b>Being spent</b> is passive and continuous; she is not "being spent".'},
+ ex:'Spending the money happened first, then she walked → <b>Having spent</b>.'},
+{t:'mc',p:'<span class="gap"></span> in 1889, the Eiffel Tower is now the symbol of Paris.',o:['Building','Built','Having built','Being built'],a:1,
+ w:{0:'<b>Building</b> is active: the tower didn’t build anything.',2:'<b>Having built</b> is active too: the tower didn’t build something.',3:'<b>Being built</b> means it is under construction right now.'},
+ ex:'The tower <b>was built</b> (passive) → past participle <b>Built</b>.'},
+{t:'type',task:'Rewrite with a participle clause (negative).',p:'Because she didn’t know the answer, she stayed quiet.',ans:['Not knowing the answer, she stayed quiet.'],
+ trap:[[/^knowing not|^(do|did) not knowing|^not know /,'Negative participle = <b>Not</b> + participle: <b>Not knowing</b>.'],[/^not having known/,'Possible but unusual: "know" is a state that was true at the same time, so <b>Not knowing</b> is the expected answer.']],
+ ex:'Reason clause + same subject → drop "because she", put <b>Not</b> in front of the -ing form.'},
+{t:'mc',p:'Which sentence is correct?',o:['Walking into the room, the lights went off.','Walking into the room, I noticed the lights were off.','Having walked into the room, the lights were switched off.','Walked into the room, I noticed the lights were off.'],a:1,
+ w:{0:'Dangling participle: this says the <b>lights</b> walked into the room.',2:'Dangling participle again: the subject is "the lights", not the person.',3:'<b>Walked</b> is passive-looking and wrong here; you need <b>Walking</b> (active).'},
+ ex:'The participle must refer to the <b>subject of the main clause</b>. Only in B is "I" the one walking.'},
+{t:'type',task:'Rewrite as a full clause starting with "Because we".',p:'Having been warned about the traffic, we left early.',ans:['Because we had been warned about the traffic, we left early.','Because we were warned about the traffic, we left early.'],
+ trap:[[/because we have been warned/,'Main clause is past (left), so the earlier action needs the <b>past perfect</b>: <b>had been warned</b>.'],[/because we had warned/,'It’s passive (someone warned us): <b>had been warned</b>.']],
+ ex:'<b>Having been + pp</b> = an earlier <b>passive</b> action → <b>had been warned</b>.'},
+{t:'type',task:'Shorten using a participle.',p:'The woman who is sitting next to Tom is my aunt.',ans:['The woman sitting next to Tom is my aunt.'],
+ trap:[[/who sitting|is sitting next/,'Drop both <b>who</b> and <b>is</b>: <b>The woman sitting …</b>']],
+ ex:'Active relative clause → <b>-ing</b>: who is sitting → <b>sitting</b>.'},
+{t:'type',task:'Shorten using a participle.',p:'The documents which were found in the safe were fakes.',ans:['The documents found in the safe were fakes.'],
+ trap:[[/documents finding|documents having found/,'The documents didn’t find anything; it’s passive → <b>found</b>.'],[/which found|were found in/,'Drop <b>which were</b>: <b>The documents found in the safe …</b>']],
+ ex:'Passive relative clause → <b>past participle</b>: which were found → <b>found</b>.'},
+{t:'type',task:'Join the two sentences with a participle clause.',p:'He opened the door. He saw a huge spider.',ans:['Opening the door, he saw a huge spider.','Having opened the door, he saw a huge spider.','On opening the door, he saw a huge spider.'],
+ trap:[[/^opened the door/,'<b>Opened</b> is passive. He did the opening → <b>Opening</b> (or <b>Having opened</b>).']],
+ ex:'Same subject (he) → drop it: <b>Opening the door, he saw …</b> (<b>Having opened</b> stresses that it was finished first).'},
+{t:'mc',p:'Before <span class="gap"></span> the house, check that all the windows are closed.',o:['leaving','having left','left','to leave'],a:0,
+ w:{1:'"Before having left" is illogical: you check before you go.',2:'After a preposition like <b>before</b> you need the -ing form.',3:'Prepositions are never followed by <b>to + infinitive</b>.'},
+ ex:'Conjunctions/prepositions <b>after, before, while, since, when</b> + <b>-ing</b>.'}
+],
+u7:[
+{t:'mc',p:'The bridge <span class="gap"></span> at the moment, so take the other road.',o:['is repaired','is being repaired','has been repairing','is repairing'],a:1,
+ w:{0:'Present simple passive = regularly/in general, not "at the moment".',2:'Active continuous form: the bridge isn’t repairing anything.',3:'Active: the bridge would be doing the repairing.'},
+ ex:'"At the moment" → present continuous passive: <b>is being + pp</b>.'},
+{t:'type',task:'Make it passive.',p:'They will have finished the new stadium by 2028.',ans:['The new stadium will have been finished by 2028.'],
+ trap:[[/will have finished/,'That’s still active. Passive needs <b>been</b>: <b>will have been finished</b>.'],[/will be finished/,'You lost the perfect. Keep the tense: <b>will have been finished</b>.'],[/will has been/,'After <b>will</b> always use the base form: <b>will have</b>.']],
+ ex:'Future perfect active (will have + pp) → future perfect passive <b>will have been + pp</b>.'},
+{t:'type',task:'Make it passive (no agent).',p:'Someone has stolen my bike.',ans:['My bike has been stolen.'],
+ trap:[[/has stolen/,'Passive needs <b>been</b>: <b>has been stolen</b>.'],[/was stolen/,'Keep the tense: present perfect → <b>has been stolen</b>.'],[/by someone/,'Leave out vague agents like "by someone".']],
+ ex:'Present perfect → <b>has/have been + pp</b>. Drop "by someone".'},
+{t:'mc',p:'You risk <span class="gap"></span> if you drive that fast.',o:['to be caught','be caught','being caught','getting catch'],a:2,
+ w:{0:'<b>risk</b> is followed by the -ing form, not to-infinitive.',1:'You need the gerund form after <b>risk</b>.',3:'Wrong participle: it would be "getting caught".'},
+ ex:'<b>risk + -ing</b>; passive gerund = <b>being + pp</b>.'},
+{t:'mc',p:'The report needs <span class="gap"></span> by Friday.',o:['to finish','to be finished','being finish','to have finish'],a:1,
+ w:{0:'Active: the report can’t finish anything itself.',2:'Wrong participle (finish → finished).',3:'Wrong participle and wrong meaning.'},
+ ex:'Passive infinitive = <b>to be + pp</b>. (Also possible: "needs finishing".)'},
+{t:'type',task:'Make it passive, starting with "Lisa".',p:'They offered Lisa a job.',ans:['Lisa was offered a job.'],
+ trap:[[/^lisa offered/,'You need <b>be</b>: <b>Lisa was offered</b> a job.'],[/^lisa has been offered/,'Keep the tense: past simple → <b>was offered</b>.'],[/^a job/,'The task says start with <b>Lisa</b> (person first is the more natural passive).']],
+ ex:'Two objects: the <b>person</b> usually becomes the subject. (Alternative: <i>A job was offered to Lisa.</i>)'},
+{t:'type',task:'Use a causative with "have".',p:'A hairdresser cuts his hair every month.',ans:['He has his hair cut every month.','He gets his hair cut every month.'],
+ trap:[[/has cut his hair|have cut his hair/,'Word order: <b>have + object + past participle</b> → <b>has his hair cut</b>.'],[/is having his hair cut/,'"Every month" is a routine → present simple: <b>has</b>.'],[/had his hair cut/,'Keep present simple (routine): <b>has</b>.']],
+ ex:'A service someone else does → <b>have + object + pp</b>. Third person: <b>has</b>.'},
+{t:'mc',p:'My phone screen was broken, so yesterday I <span class="gap"></span>. It cost €90.',o:['repaired my phone screen','had my phone screen repaired','had repaired my phone screen','had my phone screen repair'],a:1,
+ w:{0:'This means you did it yourself, which a €90 bill suggests you didn’t.',2:'That’s past perfect active (wrong word order for a causative).',3:'You need the <b>past participle</b>: repaired.'},
+ ex:'Paid service → <b>had + object + pp</b>.'},
+{t:'mc',p:'"She had her wallet stolen on the train." What does this mean?',o:['She arranged for someone to steal it.','Something bad happened to her: her wallet was stolen.','She stole a wallet.','She had stolen a wallet earlier.'],a:1,
+ w:{0:'Nobody arranges a theft; here <b>have + object + pp</b> describes an experience.',2:'She is the victim, not the thief.',3:'That would be "She had stolen a wallet" (past perfect active).'},
+ ex:'Causative form can also express an <b>unpleasant experience</b>.'},
+{t:'mc',p:'I finally got my brother <span class="gap"></span> me with the move.',o:['help','to help','helped','helping'],a:1,
+ w:{0:'<b>have</b> someone <b>do</b>, but <b>get</b> someone <b>to do</b>.',2:'Past participle only with an object that receives the action (get the car washed).',3:'Not after <b>get + person</b> in this meaning.'},
+ ex:'<b>get + person + to + infinitive</b> = persuade someone.'},
+{t:'type',task:'Rewrite starting with "He".',p:'People say that he is a millionaire.',ans:['He is said to be a millionaire.'],
+ trap:[[/he is said that/,'Pattern 2 uses <b>to-infinitive</b>, not "that": <b>He is said to be …</b>'],[/to have been a millionaire/,'He <b>is</b> a millionaire now (same time) → <b>to be</b>.'],[/he said to be|he says to be/,'You need the passive: <b>is said</b>.']],
+ ex:'Same time → <b>to + infinitive</b>. Pattern 1 would be: <i>It is said that he is a millionaire.</i>'},
+{t:'type',task:'Rewrite starting with "The medicine".',p:'People thought that the medicine had been used for centuries.',ans:['The medicine was thought to have been used for centuries.'],
+ trap:[[/is thought/,'People <b>thought</b> (past) → <b>was thought</b>.'],[/to have used/,'The medicine was used (passive) → <b>to have been used</b>.'],[/to be used/,'The use happened <b>earlier</b> than the thinking → perfect infinitive <b>to have been used</b>.']],
+ ex:'Reporting verb past → <b>was thought</b>. Earlier + passive action → <b>to have been + pp</b>.'},
+{t:'type',task:'Rewrite starting with "It".',p:'People believe that the thieves escaped through the window.',ans:['It is believed that the thieves escaped through the window.'],
+ trap:[[/^it was believed/,'People <b>believe</b> (present) → <b>It is believed</b>.'],[/^it is believed the thieves to/,'Pattern 1 keeps a full <b>that</b>-clause: <i>It is believed that the thieves escaped …</i>']],
+ ex:'Pattern 1: <b>It + passive reporting verb + that</b> + original clause (unchanged). Pattern 2: <i>The thieves are believed to have escaped …</i>'},
+{t:'mc',p:'The CEO is reported <span class="gap"></span> negotiating with investors right now.',o:['to have been','to be','being','to been'],a:1,
+ w:{0:'"to have been negotiating" = earlier/up to now. "Right now" needs the present.',2:'Pattern 2 always uses a <b>to-infinitive</b> after the passive verb.',3:'Not a possible form.'},
+ ex:'In progress now → <b>to be + -ing</b>.'}
+],
+u5:[
+{t:'mc',p:'Look at those black clouds! It <span class="gap"></span> rain.',o:['will','is going to','is raining to','rains'],a:1,
+ w:{0:'<b>will</b> is for predictions based on opinion. Here there is visible evidence.',2:'Not a possible form.',3:'Present simple is for facts and timetables.'},
+ ex:'Prediction from <b>present evidence</b> → <b>going to</b>.'},
+{t:'mc',p:'I’ve booked my ticket. I <span class="gap"></span> to Lisbon on Friday.',o:['will fly','am flying','fly','will have flown'],a:1,
+ w:{0:'<b>will</b> is for instant decisions or opinions; this is already arranged.',2:'Present simple for personal plans sounds like a timetable.',3:'Future perfect = finished before a point in time; doesn’t fit.'},
+ ex:'Fixed <b>arrangement</b> (ticket booked) → <b>present continuous</b>.'},
+{t:'mc',p:'According to the timetable, the train <span class="gap"></span> at 6:45.',o:['leaves','is going to leave','will have left','will be left'],a:0,
+ w:{1:'<b>going to</b> = intention; trains don’t have intentions.',2:'That means the leaving is finished before 6:45.',3:'Passive: nobody "leaves" the train here.'},
+ ex:'<b>Timetables</b> and schedules → <b>present simple</b>.'},
+{t:'mc',p:'I’ll call you as soon as I <span class="gap"></span> home.',o:['will get','get','am going to get','will have got'],a:1,
+ w:{0:'No <b>will</b> after time conjunctions (when, as soon as, until, before, after).',2:'No future form after <b>as soon as</b>.',3:'No <b>will</b> after time conjunctions (use "have got" if you need the perfect).'},
+ ex:'After <b>when / as soon as / until / before / after / if</b> → present simple with future meaning.'},
+{t:'type',task:'Put the verb in the correct form.',p:'This time tomorrow I <span class="gap"></span> (lie) on a beach.',ans:['will be lying'],
+ trap:[[/^will lie$/,'"This time tomorrow" = in progress at that moment → <b>will be lying</b>.'],[/laying|lieing/,'Spelling: lie → <b>lying</b>.']],
+ ex:'Action <b>in progress</b> at a future time → <b>will be + -ing</b>.'},
+{t:'type',task:'Put the verb in the correct form.',p:'By the time you arrive, we <span class="gap"></span> (finish) dinner.',ans:['will have finished'],
+ trap:[[/^will finish$/,'"By the time" = completed <b>before</b> that point → <b>will have finished</b>.'],[/have been finishing/,'Use the simple form for a completed action: <b>will have finished</b>.']],
+ ex:'Completed before a future point (<b>by …</b>) → <b>will have + pp</b>.'},
+{t:'type',task:'Put the verb in the correct form.',p:'By December, she <span class="gap"></span> (work) here for ten years.',ans:['will have been working','will have worked'],
+ trap:[[/^will be working$/,'"For ten years" up to December = duration → <b>will have been working</b>.']],
+ ex:'<b>Duration</b> up to a future point (for …) → <b>will have been + -ing</b>.'},
+{t:'mc',p:'Hurry up! The film is <span class="gap"></span> start.',o:['due','about to','bound','on the point to'],a:1,
+ w:{0:'Needs "due <b>to</b>", and it’s used with a scheduled time.',2:'Needs "bound <b>to</b>" and means "certain", not "very soon".',3:'It’s "on the point <b>of</b> + -ing".'},
+ ex:'<b>be about to + infinitive</b> = very soon.'},
+{t:'mc',p:'The plane is <span class="gap"></span> land at 14:30.',o:['due to','about to','on the verge of','bound for'],a:0,
+ w:{1:'<b>about to</b> means "any second now" and isn’t used with a clock time.',2:'Needs -ing ("of landing") and means "very close to".',3:'<b>bound for</b> = travelling towards a place.'},
+ ex:'Scheduled time → <b>be due to + infinitive</b>.'},
+{t:'mc',p:'He’s so talented. He’s <span class="gap"></span> get the job.',o:['due to','bound to','about to','on the point of'],a:1,
+ w:{0:'<b>due to</b> = scheduled, not certain.',2:'<b>about to</b> = very soon, not certainty.',3:'Needs -ing and means "very soon".'},
+ ex:'Speaker is <b>sure</b> → <b>be bound to</b> (also: sure to, certain to).'},
+{t:'mc',p:'The President <span class="gap"></span> visit Berlin next month, the White House announced.',o:['is to','is about to','is bound','will be to'],a:0,
+ w:{1:'<b>about to</b> doesn’t go with "next month".',2:'Needs <b>to</b>, and expresses certainty, not an official plan.',3:'Not a possible form.'},
+ ex:'Formal / official arrangement → <b>be to + infinitive</b>.'},
+{t:'mc',p:'<span class="gap"></span> you <span class="gap"></span> the car tonight? I’d like to borrow it.',o:['Will … be using','Will … use','Will … have used','Are … going to using'],a:0,
+ w:{1:'Possible, but it sounds like a request or decision; the polite neutral question about plans is future continuous.',2:'Future perfect doesn’t fit "tonight" as a period of use.',3:'After going to you need the base form.'},
+ ex:'Polite question about someone’s plans → <b>will you be + -ing</b>.'},
+{t:'type',task:'Put the verb in the correct form.',p:'We were on the point of <span class="gap"></span> (give) up when the rescue team arrived.',ans:['giving'],
+ trap:[[/^give$|^to give$/,'<b>on the point of</b> + <b>-ing</b>.']],
+ ex:'<b>be on the point / verge of + -ing</b>.'},
+{t:'mc',p:'I <span class="gap"></span> call you, but I forgot.',o:['will','was going to','am going to','would have'],a:1,
+ w:{0:'This is about a past plan, so you need future in the past.',2:'Present tense doesn’t fit "but I forgot".',3:'Needs a past participle: "would have called".'},
+ ex:'Plan in the past that didn’t happen → <b>was going to</b>.'}
+]};
+const UNITS=[['u8','Unit 8','Participle clauses'],['u7','Unit 7','Passives'],['u5','Unit 5','Future'],['mix','Exam mix','Random 12']];
+
+/* ---------------- MARKING ---------------- */
+const norm=s=>{s=s.toLowerCase().replace(/[’‘`]/g,"'");
+  [[/\bwon't\b/g,'will not'],[/\bcan't\b/g,'cannot'],[/n't\b/g,' not'],[/'ll\b/g,' will'],[/'re\b/g,' are'],[/'ve\b/g,' have'],[/\bi'm\b/g,'i am']].forEach(([a,b])=>s=s.replace(a,b));
+  return s.replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function wordDiff(user,model){ // LCS over words
+  const a=user.split(' '),b=model.split(' '),m=a.length,n=b.length,L=Array.from({length:m+1},()=>Array(n+1).fill(0));
+  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  let i=0,j=0,out=[];
+  while(i<m&&j<n){if(a[i]===b[j]){out.push(esc(a[i]));i++;j++}else if(L[i+1][j]>=L[i][j+1]){out.push(`<span class="del">${esc(a[i])}</span>`);i++}else{out.push(`<span class="add">${esc(b[j])}</span>`);j++}}
+  while(i<m)out.push(`<span class="del">${esc(a[i++])}</span>`);while(j<n)out.push(`<span class="add">${esc(b[j++])}</span>`);
+  return {html:out.join(' '),score:L[0][0]};
+}
+
+/* ---------------- STATE ---------------- */
+const KEY='gtw-trainer-v1';
+let store={};try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+let current='u8', mixList=null;
+const id=(u,i)=>u+'-'+i;
+const all=()=>Object.entries(EX).flatMap(([u,l])=>l.map((q,i)=>({u,i,q})));
+function listFor(u){
+  if(u!=='mix')return EX[u].map((q,i)=>({u,i,q}));
+  if(!mixList){mixList=store.mix&&store.mix.length?store.mix.map(k=>{const[a,b]=k.split('-');return{u:a,i:+b,q:EX[a][+b]}}).filter(x=>x.q):[];
+    if(!mixList.length)newMix();}
+  return mixList;
+}
+function newMix(){const p=all().sort(()=>Math.random()-.5).slice(0,12);mixList=p;store.mix=p.map(x=>id(x.u,x.i));
+  store.res=store.res||{};p.forEach(x=>delete store.res['mix:'+id(x.u,x.i)]);save();}
+const resKey=(u,x)=>(u==='mix'?'mix:':'')+id(x.u,x.i);
+const res=k=>(store.res||{})[k];
+const setRes=(k,v)=>{store.res=store.res||{};store.res[k]=v;save();};
+
+/* ---------------- RENDER ---------------- */
+const tabs=document.getElementById('tabs'),view=document.getElementById('view');
+function tally(u){const l=listFor(u);let d=0,c=0;l.forEach(x=>{const r=res(resKey(u,x));if(r){d++;if(r.ok)c++}});return{d,c,n:l.length}}
+function renderTabs(){tabs.innerHTML=UNITS.map(([k,a,b])=>{const t=tally(k);return`<button role="tab" aria-selected="${k===current}" data-k="${k}">${a} <span class="pill">${t.c}/${t.n}</span></button>`}).join('');}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;current=b.dataset.k;render();window.scrollTo({top:0});try{localStorage.setItem(KEY+'-tab',current)}catch(e){}});
+
+function render(){
+  renderTabs();
+  const l=listFor(current);
+  let h=current==='mix'?`<h2>Exam mix</h2><p class="sub">12 random questions from all three units. Exam conditions: no rule sheet on this tab.</p>`:SHEETS[current];
+  h+=`<h3>Practice</h3>`;
+  l.forEach((x,n)=>h+=card(x,n));
+  h+=`<div class="score"><div><span class="lbl">Score</span><strong id="sc"></strong></div><div class="bar"><i id="bar"></i></div><button class="btn ghost" id="reset">${current==='mix'?'New mix':'Reset unit'}</button></div>`;
+  view.innerHTML=h;
+  l.forEach((x,n)=>restore(x,n));
+  updScore();
+  document.getElementById('reset').onclick=()=>{
+    if(current==='mix')newMix();else EX[current].forEach((q,i)=>delete (store.res||{})[id(current,i)]);
+    save();render();};
+}
+function card(x,n){const q=x.q,uid=`q${n}`;
+  const tag=current==='mix'?` · ${UNITS.find(u=>u[0]===x.u)[1]}`:'';
+  let h=`<div class="q" id="${uid}"><div class="n">${String(n+1).padStart(2,'0')}${tag}</div>`;
+  if(q.task)h+=`<div class="task">${q.task}</div>`;
+  h+=`<p class="p">${q.p}</p>`;
+  if(q.t==='mc')h+=`<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`;
+  else h+=`<form class="row"><input id="in-${current}-${x.u}-${x.i}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer"><button class="btn">Check</button></form>`;
+  return h+`<div class="fbw"></div></div>`;
+}
+function restore(x,n){const el=document.getElementById('q'+n),q=x.q,k=resKey(current,x),r=res(k);
+  if(q.t==='mc'){el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(res(k))return;const i=+b.dataset.i;setRes(k,{ok:i===q.a,v:i});showMC(el,q,i);updScore()});
+    if(r)showMC(el,q,r.v);}
+  else{const f=el.querySelector('form'),inp=f.querySelector('input');
+    f.onsubmit=e=>{e.preventDefault();if(!inp.value.trim())return;const out=mark(q,inp.value);setRes(k,{ok:out.ok,v:inp.value});showType(el,q,inp.value,out,k);updScore()};
+    if(r){inp.value=r.v;const out=mark(q,r.v);if(r.ok&&!out.ok)out.ok=true,out.manual=true;showType(el,q,r.v,out,k);}}
+}
+function showMC(el,q,i){
+  el.querySelectorAll('.opt').forEach(b=>{const j=+b.dataset.i;b.disabled=true;if(j===q.a)b.classList.add('right');else if(j===i)b.classList.add('wrong')});
+  const ok=i===q.a;
+  el.querySelector('.fbw').innerHTML=`<div class="fb ${ok?'ok':'no'}"><div><span class="v">${ok?'Correct.':'Not quite.'}</span> ${ok?'':`You chose <b>${q.o[i]}</b>. ${q.w&&q.w[i]?q.w[i]:''}`}</div>${ok?'':`<div><span class="lbl">Answer</span><b>${q.o[q.a]}</b></div>`}<div><span class="lbl">Why</span>${q.ex}</div></div>`;
+}
+function mark(q,val){const u=norm(val);
+  const ok=q.ans.some(a=>norm(a)===u);if(ok)return{ok:true};
+  let best=q.ans[0],bs=-1;q.ans.forEach(a=>{const s=wordDiff(u,norm(a)).score;if(s>bs){bs=s;best=a}});
+  const trap=(q.trap||[]).find(([re])=>re.test(u));
+  return{ok:false,best,trap:trap&&trap[1],diff:wordDiff(u,norm(best)).html};
+}
+function showType(el,q,val,out,k){const inp=el.querySelector('input');inp.classList.remove('right','wrong');inp.classList.add(out.ok?'right':'wrong');
+  let h;
+  if(out.ok){const others=q.ans.filter(a=>norm(a)!==norm(val));
+    h=`<div class="fb ok"><div><span class="v">Correct.</span> ${out.manual?'(you marked this as right)':''}</div><div><span class="lbl">Why</span>${q.ex}</div>${others.length&&!out.manual?`<div><span class="lbl">Also OK</span>${others.map(esc).join(' · ')}</div>`:''}</div>`;}
+  else{h=`<div class="fb no"><div><span class="v">Not quite.</span> ${out.trap||'Compare your answer with the model answer below.'}</div>
+    <div class="diff"><span class="lbl">Your answer vs. correct</span>${out.diff}</div>
+    <div><span class="lbl">Answer</span><b>${esc(q.ans[0])}</b>${q.ans.length>1?` <span style="color:var(--muted)">(also: ${q.ans.slice(1).map(esc).join(' · ')})</span>`:''}</div>
+    <div><span class="lbl">Why</span>${q.ex}</div>
+    <div class="row"><button type="button" class="linkbtn" data-a="retry">Try again</button><button type="button" class="linkbtn" data-a="ok">My answer was right too, count it</button></div></div>`;}
+  const w=el.querySelector('.fbw');w.innerHTML=h;
+  w.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
+    if(b.dataset.a==='ok'){setRes(k,{ok:true,v:val});showType(el,q,val,{ok:true,manual:true},k)}
+    else{delete store.res[k];save();w.innerHTML='';inp.classList.remove('wrong');inp.select();inp.focus()}
+    updScore();});
+}
+function updScore(){const t=tally(current);document.getElementById('sc').textContent=`${t.c} / ${t.n}`+(t.d<t.n?`  (${t.n-t.d} left)`:'');
+  document.getElementById('bar').style.width=(t.c/t.n*100)+'%';renderTabs();}
+
+try{const t=localStorage.getItem(KEY+'-tab');if(t&&UNITS.some(u=>u[0]===t))current=t}catch(e){}
+render();
+</script>
