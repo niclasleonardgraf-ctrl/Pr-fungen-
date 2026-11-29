@@ -83,7 +83,7 @@ td:nth-child(3){font-weight:500}
 <div class="wrap">
   <header>
     <h1>GTW Grammar <em>Trainer</em></h1>
-    <p>Units 8, 7 and 5. Read the rule sheet, then drill. Every answer is marked instantly with the reason.</p>
+    <p>Units 8, 7 and 5. Read the rule sheet, do the core drills, then the hard ones. Finish with the 20-question Exam mix. Every answer is marked instantly with the reason.</p>
   </header>
   <nav role="tablist" id="tabs"></nav>
   <main id="view"></main>
@@ -307,7 +307,186 @@ u5:[
  w:{0:'This is about a past plan, so you need future in the past.',2:'Present tense doesn’t fit "but I forgot".',3:'Needs a past participle: "would have called".'},
  ex:'Plan in the past that didn’t happen → <b>was going to</b>.'}
 ]};
-const UNITS=[['u8','Unit 8','Participle clauses'],['u7','Unit 7','Passives'],['u5','Unit 5','Future'],['mix','Exam mix','Random 12']];
+/* ---------------- ADVANCED RULES ---------------- */
+const ADV = {
+u8:`<h3>Advanced (for the hard drills)</h3>
+<div class="rules">
+${R('Different subjects','noun + participle (absolute clause)','<i><mark>The weather being fine</mark>, we ate outside.</i>','= As the weather was fine, …')}
+${R('Background with “with”','with + noun + participle','<i><mark>With the work finished</mark>, the builders went home.</i>')}
+${R('Long earlier activity','Having been + -ing','<i><mark>Having been playing</mark> for hours, the kids were exhausted.</i>')}
+${R('Result','…, + -ing','<i>The storm hit the coast, <mark>leaving</mark> thousands homeless.</i>','= … which left thousands homeless')}
+${R('Condition','(if) + past participle','<i><mark>Stored</mark> in a cool place, cheese keeps for weeks.</i>','= If it is stored …')}
+${R('After prepositions','despite / on / by / instead of + -ing','<i><mark>Despite having lived</mark> in Japan, she can’t use chopsticks.</i>')}
+${R('Allowed to “dangle”','fixed expressions','<i>Judging by, considering, given (that), generally speaking, assuming</i>')}
+</div>
+<div class="note"><b>Trap.</b> A perfect participle can’t replace a relative clause. ✗ <i>The students having taken the exam …</i> ✓ <i>The students who have taken the exam …</i></div>`,
+u7:`<h3>Advanced (for the hard drills)</h3>
+<div class="rules">
+${R('make / see / hear','active: no to → passive: to','<i>They made him sign. → He <mark>was made to sign</mark>.</i> · <i>She <mark>was seen to leave</mark>.</i>')}
+${R('Phrasal verbs','keep the particle','<i>The garden <mark>hasn’t been looked after</mark>.</i> · <i>It’ll <mark>be pulled down</mark>.</i>')}
+${R('There + reporting','There is/are + said/thought + to be','<i><mark>There are thought to be</mark> 1,000 species.</i>','(agrees with the noun after it)')}
+${R('Earlier + continuous','to have been + -ing','<i>Police believe he was hiding → He <mark>is believed to have been hiding</mark>.</i>')}
+${R('would → to + infinitive','future seen from the past','<i>It was expected that he would resign → He <mark>was expected to resign</mark>.</i>')}
+${R('Causative, any tense','have in that tense','<i>By Friday we <mark>will have had</mark> the house painted.</i> · <i>I’<mark>m having</mark> my brakes checked.</i>')}
+${R('No passive','state verbs','<i>suit, fit, have (= own), resemble, lack</i>: ✗ <i>You aren’t suited by that dress.</i>')}
+</div>`,
+u5:`<h3>Advanced (for the hard drills)</h3>
+<div class="rules">
+${R('Time clauses','present perfect / present passive','<i>I’ll lend it to you when I <mark>have finished</mark> it.</i> · <i>As soon as the results <mark>are published</mark>, …</i>')}
+${R('State verbs + duration','will have been (no -ing)','<i>Next month they <mark>will have been</mark> married for 25 years.</i>')}
+${R('Result vs. duration','will have + pp / will have been + -ing','<i>I’<mark>ll have saved</mark> enough.</i> (result) · <i>He’<mark>ll have been teaching</mark> for 40 years.</i> (duration)')}
+${R('Assumption about now','will','<i>(Phone rings.) That’<mark>ll be</mark> Tom.</i>')}
+${R('Offers / suggestions','Shall I / we …?','<i><mark>Shall</mark> I open the window?</i>')}
+${R('Plan that failed','was to have + pp','<i>She <mark>was to have bought</mark> the company, but …</i>')}
+${R('Future in the past','would / was about to … when','<i>They said it <mark>would</mark> arrive. · We <mark>were about to</mark> leave when …</i>')}
+</div>`};
+
+/* ---------------- HARD DRILLS ---------------- */
+const HARD = {
+u8:[
+{t:"type",task:"Rewrite with a participle clause. Careful: the two clauses have different subjects.",p:"As the weather was fine, we decided to eat outside.",ans:["The weather being fine, we decided to eat outside.","With the weather being fine, we decided to eat outside."],
+ trap:[[/^being fine/,"The subjects are different (the weather / we), so you must keep <b>the weather</b>: <b>The weather being fine, …</b>"],[/weather was being/,"Drop the finite verb: <b>The weather being fine</b>."]],
+ ex:"Different subjects → <b>absolute clause</b>: keep the subject + participle."},
+{t:"type",task:"Rewrite starting with “With”.",p:"After the work had been finished, the builders went home.",ans:["With the work finished, the builders went home.","With the work done, the builders went home.","With the work having been finished, the builders went home."],
+ trap:[[/^with finishing|^with having finished/,"The participle belongs to <b>the work</b>, and it’s passive: <b>With the work finished</b>."],[/^with the work finishing/,"The work didn’t finish anything: passive → <b>finished</b>."]],
+ ex:"<b>With + noun + participle</b> gives background. Passive meaning → past participle."},
+{t:"type",task:"Rewrite with a participle clause.",p:"Because he had been sacked twice before, he was nervous about the new job.",ans:["Having been sacked twice before, he was nervous about the new job.","Sacked twice before, he was nervous about the new job."],
+ trap:[[/^having sacked/,"He didn’t sack anyone; he was sacked → <b>Having been sacked</b>."],[/^being sacked/,"<b>Being sacked</b> = at the same time. It happened before → <b>Having been sacked</b>."]],
+ ex:"Earlier + passive → <b>Having been + pp</b>."},
+{t:"type",task:"Rewrite with a participle clause (keep the “if” meaning).",p:"If it is stored in a cool place, the cheese will keep for weeks.",ans:["Stored in a cool place, the cheese will keep for weeks.","If stored in a cool place, the cheese will keep for weeks."],
+ trap:[[/^(if )?storing/,"The cheese doesn’t store anything: passive → <b>Stored</b>."],[/^having been stored/,"This is a condition, not an earlier action → <b>Stored</b>."]],
+ ex:"Condition + passive meaning → past participle."},
+{t:"type",task:"Replace the relative clause with a participle clause of result.",p:"The storm destroyed hundreds of homes, which left thousands of people homeless.",ans:["The storm destroyed hundreds of homes, leaving thousands of people homeless."],
+ trap:[[/homes left thousands/,"Result clause = <b>-ing</b>: <b>leaving</b>."],[/having left/,"A result comes <b>after</b> the main action, so no “having”: <b>leaving</b>."],[/which leaving/,"Drop <b>which</b>: <b>…, leaving thousands …</b>"]],
+ ex:"A participle clause at the end can express a <b>result</b>: <b>…, leaving / causing / making …</b>"},
+{t:"mc",p:"Which sentence is <b>not</b> correct?",o:["Judging by his accent, he’s from Glasgow.","Considering the price, the meal was excellent.","Having eaten dinner, the dishes were washed by Tom.","Generally speaking, the trains here are on time."],a:2,
+ w:{0:"This one is fine: <b>judging by</b> is a fixed expression that may “dangle”.",1:"This one is fine: <b>considering</b> is a fixed expression.",3:"This one is fine: <b>generally speaking</b> is a fixed expression."},
+ ex:"In C the subject is “the dishes”, so the dishes ate dinner. Fixed expressions (<b>judging by, considering, given, generally speaking</b>) may break the same-subject rule."},
+{t:"type",task:"Rewrite starting with “Because”.",p:"Not having received a reply, I wrote to them again.",ans:["Because I hadn't received a reply, I wrote to them again.","Because I didn't receive a reply, I wrote to them again.","Because I had received no reply, I wrote to them again."],
+ trap:[[/because i have not received/,"The main clause is past (wrote) → <b>past perfect</b>: <b>hadn’t received</b>."],[/because i (was not|had not been) received/,"Active: I received (no) reply → <b>hadn’t received</b>."]],
+ ex:"<b>Not having + pp</b> = an earlier action that didn’t happen → <b>hadn’t + pp</b>."},
+{t:"type",task:"Rewrite as a full clause starting with “When”.",p:"Seen from above, the island looks like a heart.",ans:["When it is seen from above, the island looks like a heart.","When seen from above, the island looks like a heart.","When you see it from above, the island looks like a heart."],
+ trap:[[/^when it seen|^when it was seen/,"The main clause is present (looks) → <b>When it is seen</b>."],[/^when seeing/,"The island doesn’t see anything: passive → <b>when it is seen</b>."]],
+ ex:"Past participle = passive → <b>is seen</b>; present because “looks” is present."},
+{t:"type",task:"Join the sentences, starting with “Despite”.",p:"She had lived in Japan for years. She still couldn’t use chopsticks.",ans:["Despite having lived in Japan for years, she still couldn't use chopsticks.","Despite living in Japan for years, she still couldn't use chopsticks.","Despite the fact that she had lived in Japan for years, she still couldn't use chopsticks."],
+ trap:[[/^despite of/,"No <b>of</b> after despite (that’s “in spite of”)."],[/^despite she/,"<b>despite</b> is a preposition: + -ing, not a clause → <b>Despite having lived …</b>"],[/^despite having live /,"<b>having + past participle</b>: lived."]],
+ ex:"Prepositions (<b>despite, on, by, instead of</b>) + -ing. Earlier → <b>having + pp</b>."},
+{t:"mc",p:"The man <span class=\"gap\"></span> to hospital last night has now been released.",o:["taking","taken","having taken","being taken"],a:1,
+ w:{0:"Active: the man didn’t take anyone.",2:"Active, and perfect participles can’t reduce relative clauses.",3:"<b>being taken</b> = right now, but it happened last night."},
+ ex:"= The man <i>who was taken</i> → <b>taken</b>."},
+{t:"mc",p:"The students <span class=\"gap\"></span> the exam will get their results on Friday.",o:["having taken","taken","who have taken","took"],a:2,
+ w:{0:"Trap: a perfect participle can’t replace a relative clause.",1:"Passive: the students weren’t “taken”.",3:"You can’t put a finite verb straight after the noun without <b>who</b>."},
+ ex:"Reduced relatives use only <b>-ing</b> or <b>pp</b>. For a completed action keep the full clause: <b>who have taken</b>."},
+{t:"mc",p:"<span class=\"gap\"></span> for hours in the sun, the children were exhausted.",o:["Having been played","Having been playing","Being played","Been playing"],a:1,
+ w:{0:"Passive: nobody played the children.",2:"Passive and wrong time.",3:"A participle clause can’t start with <b>been</b>; you need <b>Having</b>."},
+ ex:"Activity lasting up to a past point → <b>Having been + -ing</b>."},
+{t:"type",task:"This has a dangling participle. Rewrite it correctly, starting with “When I”.",p:"Arriving at the station, the train had already left.",ans:["When I arrived at the station, the train had already left.","When I got to the station, the train had already left.","When I reached the station, the train had already left."],
+ trap:[[/^when i had arrived/,"Then the train would have left after you arrived. Use <b>arrived</b>."],[/^when i arriving|^when i arrive /,"You need a past verb: <b>When I arrived</b>."],[/train has already left/,"Past perfect: <b>had already left</b>."]],
+ ex:"The train didn’t arrive at the station; “I” did. Give the clause its own subject."},
+{t:"type",task:"Shorten with a participle clause.",p:"As I had been told to wait, I sat down.",ans:["Having been told to wait, I sat down.","Told to wait, I sat down."],
+ trap:[[/^having told/,"You were told (passive) → <b>Having been told</b>."],[/^telling/,"Passive meaning → <b>Told</b> / <b>Having been told</b>."]],
+ ex:"Earlier + passive → <b>Having been + pp</b>, or just the past participle."}
+],
+u7:[
+{t:"type",task:"Rewrite starting with “The company”.",p:"People say that the company has been losing money for years.",ans:["The company is said to have been losing money for years."],
+ trap:[[/was said/,"People <b>say</b> (present) → <b>is said</b>."],[/to be losing/,"It started years ago → <b>to have been losing</b>."],[/to have lost/,"Close, but the original is continuous → <b>to have been losing</b>."]],
+ ex:"Present perfect continuous → <b>to have been + -ing</b>."},
+{t:"type",task:"Rewrite starting with “There”.",p:"It is thought that there are over 1,000 species in the lake.",ans:["There are thought to be over 1,000 species in the lake.","There are thought to be more than 1,000 species in the lake.","There are thought to be over 1000 species in the lake.","There are thought to be more than 1000 species in the lake."],
+ trap:[[/^there is thought/,"Agreement: <b>species</b> is plural → <b>There are thought</b>."],[/thought that/,"Pattern 2 uses <b>to be</b>, not “that”."],[/thought being/,"Use the infinitive: <b>to be</b>."]],
+ ex:"<b>There + is/are + said/thought + to be</b>."},
+{t:"type",task:"Make it passive.",p:"They made him sign the contract.",ans:["He was made to sign the contract."],
+ trap:[[/was made sign/,"In the passive, <b>make</b> needs <b>to</b>: <b>was made to sign</b>."],[/was made signing/,"Use <b>to + infinitive</b>."]],
+ ex:"<b>make sb do</b> → <b>be made to do</b>. Same with see/hear."},
+{t:"type",task:"Make it passive (no agent).",p:"Somebody should have told me about the change.",ans:["I should have been told about the change."],
+ trap:[[/should have told/,"Missing <b>been</b>: <b>should have been told</b>."],[/should be told/,"You lost the perfect (criticism of the past)."],[/should had been/,"After a modal: <b>have</b>."]],
+ ex:"Modal perfect passive = <b>modal + have been + pp</b>."},
+{t:"type",task:"Make it passive.",p:"They are going to pull down the old cinema.",ans:["The old cinema is going to be pulled down."],
+ trap:[[/pulled$/,"Keep the particle: <b>pulled down</b>."],[/is going to pull/,"Passive: <b>is going to be pulled down</b>."],[/are going to be/,"Agreement: <b>the cinema is</b>."]],
+ ex:"going to → <b>is going to be + pp</b>. Phrasal verbs keep their particle."},
+{t:"type",task:"Make it passive. Start with “The garden”.",p:"Nobody has looked after the garden for months.",ans:["The garden hasn't been looked after for months."],
+ trap:[[/been looked for months/,"Don’t drop the particle: <b>looked after</b>."],[/has been not/,"Word order: <b>has not been</b>."],[/has been looked after/,"“Nobody” → negative: <b>hasn’t been looked after</b>."],[/was not looked/,"Keep the present perfect."]],
+ ex:"“Nobody” → negative passive. Phrasal verb keeps <b>after</b>."},
+{t:"type",task:"Rewrite with a passive gerund. Start with “I don’t like”.",p:"I don’t like it when people tell me what to do.",ans:["I don't like being told what to do."],
+ trap:[[/like to be told/,"Grammatically fine, but the task asks for a <b>gerund</b>: <b>being told</b>."],[/like been told|like be told/,"Passive gerund = <b>being + pp</b>."],[/being tell/,"Past participle: <b>told</b>."]],
+ ex:"Passive gerund = <b>being + pp</b>."},
+{t:"type",task:"Rewrite with a passive gerund.",p:"She remembers that someone gave her a puppy for her fifth birthday.",ans:["She remembers being given a puppy for her fifth birthday.","She remembers having been given a puppy for her fifth birthday."],
+ trap:[[/remembers to be given/,"<b>remember to</b> = not forget a duty. For memories: <b>remember + -ing</b>."],[/remembers giving/,"That means she gave the puppy. Passive: <b>being given</b>."],[/being gave|being give /,"Past participle: <b>given</b>."]],
+ ex:"<b>remember + -ing</b> for memories. Two objects → the person is the subject."},
+{t:"type",task:"Rewrite starting with “The suspect”.",p:"Police believe that the suspect was hiding in the woods.",ans:["The suspect is believed to have been hiding in the woods."],
+ trap:[[/was believed/,"Police <b>believe</b> (present) → <b>is believed</b>."],[/to be hiding/,"The hiding was in the past → <b>to have been hiding</b>."],[/to have hidden/,"The original is continuous → <b>to have been hiding</b>."]],
+ ex:"Present reporting verb + earlier continuous action → <b>to have been + -ing</b>."},
+{t:"type",task:"Rewrite starting with “The minister”.",p:"It was expected that the minister would resign.",ans:["The minister was expected to resign."],
+ trap:[[/is expected/,"Keep the past: <b>was expected</b>."],[/to have resigned/,"Resigning was later than the expecting → <b>to resign</b>."],[/would resign/,"Pattern 2 uses <b>to + infinitive</b>."]],
+ ex:"“would” = later than the reporting verb → <b>to + infinitive</b>."},
+{t:"type",task:"Use a causative. Start with “I”.",p:"A mechanic is checking my brakes right now. (I arranged it.)",ans:["I'm having my brakes checked right now.","I'm getting my brakes checked right now."],
+ trap:[[/having checked my brakes|getting checked my brakes/,"Word order: <b>having + object + pp</b>."],[/^i (have|get) my brakes/,"“Right now” → present continuous: <b>I’m having</b>."],[/being checked/,"Causative uses only the past participle: <b>my brakes checked</b>."]],
+ ex:"The tense goes on <b>have</b>: <b>I’m having + object + pp</b>."},
+{t:"type",task:"Use a causative. Start with “By Friday, we”.",p:"By Friday, the painters will have painted our house. (We hired them.)",ans:["By Friday, we will have had our house painted.","By Friday, we will have got our house painted."],
+ trap:[[/will have our house painted/,"Keep the future perfect: <b>will have had</b> our house painted."],[/will have been/,"That’s passive, not causative."],[/had painted our house/,"Word order: <b>had + object + pp</b>."]],
+ ex:"Future perfect of <b>have</b> = <b>will have had</b> + object + pp."},
+{t:"mc",p:"Which sentence can <b>not</b> be made passive?",o:["That dress doesn’t suit you.","They built the bridge in 1990.","Someone has given her an award.","They are watching us."],a:0,
+ w:{1:"→ <i>The bridge was built in 1990.</i>",2:"→ <i>She has been given an award.</i>",3:"→ <i>We are being watched.</i>"},
+ ex:"State verbs (<b>suit, fit, have = own, resemble, lack</b>) have no passive."},
+{t:"mc",p:"The painting, which disappeared in 1990, is now believed <span class=\"gap\"></span> in a private collection in Zurich ever since.",o:["to be kept","to have kept","to have been kept","being kept"],a:2,
+ w:{0:"Simple infinitive = only now; “ever since 1990” needs the perfect.",1:"Active: the painting didn’t keep anything.",3:"After a passive reporting verb you need a <b>to-infinitive</b>."},
+ ex:"Earlier (up to now) + passive → <b>to have been + pp</b>."},
+{t:"type",task:"Make it passive. Start with “The visitors”.",p:"Someone was showing the visitors the new lab when the fire alarm went off.",ans:["The visitors were being shown the new lab when the fire alarm went off."],
+ trap:[[/were shown/,"You lost the continuous: <b>were being shown</b>."],[/was being shown/,"Agreement: <b>the visitors were</b>."],[/being showed/,"Past participle: <b>shown</b>."]],
+ ex:"Past continuous passive = <b>was/were being + pp</b>. Person first."}
+],
+u5:[
+{t:"type",task:"Put the verb in the correct form (stress that it’s complete).",p:"I’ll lend you the book when I <span class=\"gap\"></span> (finish) it.",ans:["have finished","finish"],
+ trap:[[/will/,"No <b>will</b> after <b>when</b> in a time clause: <b>have finished</b>."]],
+ ex:"Time clause → no will. <b>Present perfect</b> stresses completion first."},
+{t:"mc",p:"Don’t call me between 7 and 8. We <span class=\"gap\"></span> dinner then.",o:["will have","will be having","will have had","have"],a:1,
+ w:{0:"Sounds like a decision/prediction, not an action in progress.",2:"Finished before 7 doesn’t fit “between 7 and 8”.",3:"Present simple is for timetables/routines."},
+ ex:"In progress during a future period → <b>will be + -ing</b>."},
+{t:"type",task:"Put the verb in the correct form.",p:"By the end of this year, I <span class=\"gap\"></span> (save) enough to buy a car.",ans:["will have saved"],
+ trap:[[/^will save$/,"“By the end of” = completed before → <b>will have saved</b>."],[/will have been saving/,"Focus on the result (enough money) → <b>will have saved</b>."]],
+ ex:"<b>by + time</b> + result → future perfect simple."},
+{t:"type",task:"Put the verb in the correct form.",p:"Next month, they <span class=\"gap\"></span> (be) married for 25 years.",ans:["will have been"],
+ trap:[[/^will be$/,"Duration up to a future point → <b>will have been</b>."],[/will have been being/,"<b>be</b> is a state verb: no continuous."]],
+ ex:"Duration + <b>state verb</b> → future perfect simple, not continuous."},
+{t:"mc",p:"The plan was that she would buy the company in 2020, but it never happened. Which sentence says this?",o:["She is to buy the company in 2020.","She was to have bought the company in 2020.","She will have bought the company in 2020.","She was bound to buy the company in 2020."],a:1,
+ w:{0:"Present: an official plan that is still valid.",2:"Future perfect: completed before a future point.",3:"<b>bound to</b> = certain; it doesn’t show it failed."},
+ ex:"<b>was to have + pp</b> = a past plan that did <b>not</b> happen."},
+{t:"mc",p:"(Phone rings.) “That <span class=\"gap\"></span> Tom. He said he’d call around now.”",o:["is going to be","will be","is about to be","shall be"],a:1,
+ w:{0:"No future event with evidence; it’s a guess about now.",2:"<b>about to</b> = something will happen in a moment.",3:"<b>shall</b> is for I/we offers and suggestions."},
+ ex:"<b>will</b> can express a confident <b>assumption about the present</b>."},
+{t:"type",task:"Rewrite with “bound”.",p:"I’m sure he’ll forget my birthday.",ans:["He's bound to forget my birthday.","He is bound to forget my birthday."],
+ trap:[[/bound to forgetting/,"<b>bound to + infinitive</b>."],[/bound forget/,"Don’t drop <b>to</b>."],[/will be bound/,"<b>be bound to</b> already points to the future: <b>He’s bound to</b>."]],
+ ex:"Certainty → <b>be bound to + infinitive</b>."},
+{t:"type",task:"Rewrite with “about” (leave out the time phrase).",p:"The match will start in a few seconds.",ans:["The match is about to start.","The match is just about to start."],
+ trap:[[/about to start in/,"<b>be about to</b> takes no time phrase. Delete “in a few seconds”."],[/about starting|about start$/,"<b>be about to + infinitive</b>."],[/will be about/,"Present form: <b>is about to</b>."]],
+ ex:"<b>be about to</b> already means “very soon”."},
+{t:"type",task:"Rewrite with “set” (news style).",p:"The company plans to open 50 new stores next year.",ans:["The company is set to open 50 new stores next year."],
+ trap:[[/set to opening/,"<b>set to + infinitive</b>."],[/has set to|was set to/,"Present: <b>is set to</b>."]],
+ ex:"<b>be set to</b> = planned/expected (news style)."},
+{t:"mc",p:"This time next week, I <span class=\"gap\"></span> all my exams, so let’s celebrate then!",o:["will be finishing","will have finished","finish","am finishing"],a:1,
+ w:{0:"You’d still be in the middle of them; no celebrating yet.",2:"Present simple doesn’t show completion at a future point.",3:"Present continuous = arrangement, not completion."},
+ ex:"Completed by a future point → <b>will have + pp</b>."},
+{t:"type",task:"Put the verb in the correct form (stress duration).",p:"He retires next year. By then he <span class=\"gap\"></span> (teach) for 40 years.",ans:["will have been teaching","will have taught"],
+ trap:[[/^will be teaching$/,"Duration up to a future point → <b>will have been teaching</b>."],[/will have been taught/,"That’s passive. Active: <b>will have been teaching</b>."]],
+ ex:"<b>for + period</b> up to a future point → future perfect continuous."},
+{t:"mc",p:"They told me the parcel <span class=\"gap\"></span> the next day, but it didn’t.",o:["will arrive","would arrive","arrives","is arriving"],a:1,
+ w:{0:"Seen from the past (“they told me”), <b>will</b> becomes <b>would</b>.",2:"Present tense doesn’t fit a past viewpoint.",3:"Present tense doesn’t fit a past viewpoint."},
+ ex:"<b>Future in the past</b>: will → <b>would</b>."},
+{t:"mc",p:"<span class=\"gap\"></span> I open the window? It’s boiling in here.",o:["Will","Shall","Am I going to","Do"],a:1,
+ w:{0:"“Will I…?” asks for a prediction about yourself, not an offer.",2:"Asks about your own plan.",3:"Question about a habit."},
+ ex:"Offers / suggestions with I or we → <b>Shall I / Shall we</b>."},
+{t:"mc",p:"As soon as the results <span class=\"gap\"></span> published, I’ll let you know.",o:["will be","are","will have been","are going to be"],a:1,
+ w:{0:"No <b>will</b> after as soon as.",2:"No <b>will</b> after as soon as (“have been” would be fine).",3:"No future forms in time clauses."},
+ ex:"Time clause → present, here present simple <b>passive</b>."},
+{t:"type",task:"Rewrite with “about” and “when”.",p:"We were going to leave very soon, but then we heard a strange noise.",ans:["We were about to leave when we heard a strange noise.","We were just about to leave when we heard a strange noise."],
+ trap:[[/are about to/,"It’s in the past: <b>were about to</b>."],[/about leaving/,"<b>be about to + infinitive</b>."],[/when we had heard/,"Past simple: <b>when we heard</b>."]],
+ ex:"<b>was/were about to … when …</b> = an interrupted near-future plan."},
+{t:"mc",p:"Sources say the minister is <span class=\"gap\"></span> resign by the end of the week.",o:["likely to","likely","on the verge to","due resigning"],a:0,
+ w:{1:"Needs <b>to</b>.",2:"It’s “on the verge <b>of</b> + -ing”.",3:"It’s “due <b>to</b> + infinitive”."},
+ ex:"<b>be likely to + infinitive</b> = probable."}
+]};
+Object.keys(HARD).forEach(u=>EX[u].push(...HARD[u].map(q=>({...q,h:1}))));
+
+const UNITS=[['u8','Unit 8','Participle clauses'],['u7','Unit 7','Passives'],['u5','Unit 5','Future'],['mix','Exam mix','Random 20']];
 
 /* ---------------- MARKING ---------------- */
 const norm=s=>{s=s.toLowerCase().replace(/[’‘`]/g,"'");
@@ -324,7 +503,7 @@ function wordDiff(user,model){ // LCS over words
 }
 
 /* ---------------- STATE ---------------- */
-const KEY='gtw-trainer-v1';
+const KEY='gtw-trainer-v2';
 let store={};try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
 let current='u8', mixList=null;
@@ -336,7 +515,7 @@ function listFor(u){
     if(!mixList.length)newMix();}
   return mixList;
 }
-function newMix(){const p=all().sort(()=>Math.random()-.5).slice(0,12);mixList=p;store.mix=p.map(x=>id(x.u,x.i));
+function newMix(){const sh=a=>a.sort(()=>Math.random()-.5),A=all();const p=sh([...sh(A.filter(x=>x.q.h)).slice(0,14),...sh(A.filter(x=>!x.q.h)).slice(0,6)]);mixList=p;store.mix=p.map(x=>id(x.u,x.i));
   store.res=store.res||{};p.forEach(x=>delete store.res['mix:'+id(x.u,x.i)]);save();}
 const resKey=(u,x)=>(u==='mix'?'mix:':'')+id(x.u,x.i);
 const res=k=>(store.res||{})[k];
@@ -351,9 +530,8 @@ tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
 function render(){
   renderTabs();
   const l=listFor(current);
-  let h=current==='mix'?`<h2>Exam mix</h2><p class="sub">12 random questions from all three units. Exam conditions: no rule sheet on this tab.</p>`:SHEETS[current];
-  h+=`<h3>Practice</h3>`;
-  l.forEach((x,n)=>h+=card(x,n));
+  let h=current==='mix'?`<h2>Exam mix</h2><p class="sub">20 random questions from all three units, 14 of them hard. Exam conditions: no rule sheet on this tab. Aim for 18+.</p>`:SHEETS[current]+ADV[current];
+  l.forEach((x,n)=>{if(current!=='mix'&&n===0)h+=`<h3>Core drills</h3>`;if(current!=='mix'&&x.q.h&&!l[n-1].q.h)h+=`<h3>Hard drills</h3><p class="sub">Exam-level traps: different subjects, continuous and perfect infinitives, phrasal verbs, time clauses. Use the Advanced rules above.</p>`;h+=card(x,n)});
   h+=`<div class="score"><div><span class="lbl">Score</span><strong id="sc"></strong></div><div class="bar"><i id="bar"></i></div><button class="btn ghost" id="reset">${current==='mix'?'New mix':'Reset unit'}</button></div>`;
   view.innerHTML=h;
   l.forEach((x,n)=>restore(x,n));
@@ -363,7 +541,7 @@ function render(){
     save();render();};
 }
 function card(x,n){const q=x.q,uid=`q${n}`;
-  const tag=current==='mix'?` · ${UNITS.find(u=>u[0]===x.u)[1]}`:'';
+  const tag=(current==='mix'?` · ${UNITS.find(u=>u[0]===x.u)[1]}`:'')+(x.q.h?' · HARD':'');
   let h=`<div class="q" id="${uid}"><div class="n">${String(n+1).padStart(2,'0')}${tag}</div>`;
   if(q.task)h+=`<div class="task">${q.task}</div>`;
   h+=`<p class="p">${q.p}</p>`;
